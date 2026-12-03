@@ -1,6 +1,6 @@
+import statistics
 import numpy as np
 import pandas as pd
-import scipy.stats as stats
 
 class RiskEngine:
     @staticmethod
@@ -25,10 +25,14 @@ class RiskEngine:
         # Represents the maximum expected loss at 95% confidence over 1 day
         var_95 = np.percentile(returns, 5)
         
-        # 95% Parametric VaR (optional, using normal distribution)
-        mean_return = returns.mean()
-        std_return = returns.std()
-        parametric_var_95 = stats.norm.ppf(0.05, mean_return, std_return)
+        # 95% Parametric VaR (using normal distribution via stdlib NormalDist)
+        mean_return = float(returns.mean())
+        std_return = float(returns.std())
+        parametric_var_95 = (
+            statistics.NormalDist(mu=mean_return, sigma=std_return).inv_cdf(0.05)
+            if std_return > 0
+            else mean_return
+        )
         
         return {
             "volatility_annualized": float(volatility),

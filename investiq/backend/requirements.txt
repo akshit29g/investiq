@@ -4,15 +4,11 @@ yfinance
 ddgs
 pandas
 numpy
-scipy
-transformers
-torch
 langgraph
 langchain
 langchain-groq
 pydantic
 python-dotenv
-pytest
 langchain-google-genai
 langchain-openai
 langchain-anthropic
