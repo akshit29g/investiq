@@ -1,0 +1,154 @@
+.cmp-header-card {
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.cmp-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.75rem;
+  margin: 4px 0 18px;
+}
+
+.cmp-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cmp-input {
+  flex: 1 1 200px;
+  background: var(--t-input);
+  border: 1px solid var(--t-border);
+  color: var(--t-ink);
+  border-radius: 11px;
+  padding: 11px 14px;
+  font-size: 0.94rem;
+  font-family: 'JetBrains Mono', monospace;
+  outline: none;
+}
+
+.cmp-input:focus {
+  border-color: #00d4ff;
+}
+
+.cmp-vs {
+  font-weight: 800;
+  color: var(--t-muted);
+  font-size: 0.85rem;
+}
+
+.cmp-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.8rem;
+  color: var(--t-muted);
+}
+
+.cmp-results {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cmp-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cmp-verdict-card {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cmp-verdict-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cmp-verdict-top h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.45rem;
+  margin: 4px 0 0;
+}
+
+.cmp-verdict-summary {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--t-text);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cmp-chart-card {
+  padding: 22px 24px;
+}
+
+.cmp-chart-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cmp-chart-top h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  margin: 4px 0 0;
+}
+
+.cmp-table-card {
+  padding: 22px 24px;
+}
+
+.cmp-table-wrap {
+  overflow-x: auto;
+}
+
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.cmp-table th,
+.cmp-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--t-border);
+}
+
+.cmp-table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--t-muted);
+}
+
+.cmp-table td:first-child {
+  color: var(--t-text);
+  font-weight: 600;
+}
+
+.cmp-table td:not(:first-child) {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@media (max-width: 860px) {
+  .cmp-two-col {
+    grid-template-columns: 1fr;
+  }
+}

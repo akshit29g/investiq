@@ -1,0 +1,138 @@
+.extra-card {
+  padding: 22px 24px;
+  margin-top: 20px;
+}
+
+.extra-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.extra-header h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  margin: 4px 0 0;
+  color: var(--t-ink);
+}
+
+.extra-muted {
+  margin: 12px 0 0;
+  font-size: 0.86rem;
+  color: var(--t-muted);
+}
+
+.bt-body {
+  margin-top: 16px;
+}
+
+.bt-kpis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bt-kpi {
+  background: var(--t-surface-alt);
+  border: 1px solid var(--t-border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bt-kpi span {
+  font-size: 0.7rem;
+  color: var(--t-muted);
+  text-transform: uppercase;
+}
+
+.bt-kpi strong {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.98rem;
+  color: var(--t-ink);
+}
+
+.peer-target-row {
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.peer-badge {
+  margin-left: 8px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: var(--t-accent);
+  color: var(--t-accent-ink);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.peer-median-row {
+  background: var(--t-surface-alt);
+}
+
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.chat-msg {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.chat-msg.user {
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  align-self: flex-end;
+  max-width: 85%;
+}
+
+.chat-msg.assistant {
+  background: var(--t-surface-alt);
+  border: 1px solid var(--t-border);
+  align-self: flex-start;
+  max-width: 92%;
+}
+
+.chat-msg span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--t-muted);
+  margin-bottom: 3px;
+}
+
+.chat-msg p {
+  margin: 0;
+  color: var(--t-ink);
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .bt-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
