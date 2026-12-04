@@ -134,7 +134,11 @@ def ingest_data_node(state: AgentState) -> dict:
             raise ValueError(f"No market data found for symbol: {symbol}")
 
         benchmark_df = bench_future.result()
-        fundamentals = fund_future.result()
+        fundamentals = fund_future.result() or {}
+        if fundamentals.get("currentPrice") is None and "Close" in historical_df:
+            last_close = historical_df["Close"].dropna()
+            if not last_close.empty:
+                fundamentals["currentPrice"] = round(float(last_close.iloc[-1]), 2)
         news = news_future.result()
 
     # 2. Run quantitative, risk, and sentiment engines
