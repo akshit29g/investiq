@@ -114,4 +114,41 @@ class MarketDataAdapter:
             except Exception as e:
                 print(f"Statement fallback failed for {symbol}: {e}")
 
+        # Fallback 3: Analyst price targets & recommendations summary
+        if data["targetMeanPrice"] is None:
+            try:
+                targets = ticker.analyst_price_targets
+                if isinstance(targets, dict) and targets.get("mean") is not None:
+                    data["targetMeanPrice"] = round(float(targets["mean"]), 2)
+            except Exception as e:
+                print(f"analyst_price_targets failed for {symbol}: {e}")
+
+        if data["recommendationKey"] is None or data["numberOfAnalystOpinions"] is None:
+            try:
+                recs = ticker.recommendations_summary
+                if recs is not None and not recs.empty:
+                    row = recs.iloc[0]
+                    sb = int(row.get("strongBuy", 0) or 0)
+                    b = int(row.get("buy", 0) or 0)
+                    h = int(row.get("hold", 0) or 0)
+                    s = int(row.get("sell", 0) or 0)
+                    ss = int(row.get("strongSell", 0) or 0)
+                    total = sb + b + h + s + ss
+                    if total > 0:
+                        if data["numberOfAnalystOpinions"] is None:
+                            data["numberOfAnalystOpinions"] = total
+                        if data["recommendationKey"] is None:
+                            bullish = sb + b
+                            bearish = s + ss
+                            if sb > b and bullish > h + bearish:
+                                data["recommendationKey"] = "strong_buy"
+                            elif bullish >= h and bullish > bearish:
+                                data["recommendationKey"] = "buy"
+                            elif bearish > bullish and bearish >= h:
+                                data["recommendationKey"] = "sell"
+                            else:
+                                data["recommendationKey"] = "hold"
+            except Exception as e:
+                print(f"recommendations_summary failed for {symbol}: {e}")
+
         return data
