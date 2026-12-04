@@ -442,25 +442,41 @@ function SidebarKpis({
               <span>Rev. Growth</span>
               <strong style={{
                 color: fundamentals.revenueGrowth != null
-                  ? fundamentals.revenueGrowth >= 0 ? '#34d399' : '#fb7185'
-                  : '#f0f4ff'
+                  ? fundamentals.revenueGrowth >= 0 ? '#10b981' : '#f43f5e'
+                  : 'var(--t-ink)'
               }}>
                 {fundamentals.revenueGrowth != null
                   ? `${fundamentals.revenueGrowth >= 0 ? '+' : ''}${(fundamentals.revenueGrowth * 100).toFixed(1)}%`
                   : '—'}
               </strong>
             </div>
-            <div className="term-kpi-cell">
-              <span>Target Price</span>
-              <strong>
-                {targetPrice != null ? `${currency}${targetPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}` : '—'}
-                {upsidePct != null && (
-                  <em style={{ color: upsidePct >= 0 ? '#34d399' : '#fb7185' }}>
-                    {upsidePct >= 0 ? '+' : ''}{upsidePct.toFixed(1)}%
-                  </em>
-                )}
-              </strong>
-            </div>
+            {targetPrice != null ? (
+              <div className="term-kpi-cell">
+                <span>Target Price</span>
+                <strong>
+                  {`${currency}${targetPrice.toLocaleString(undefined, { maximumFractionDigits: 2 })}`}
+                  {upsidePct != null && (
+                    <em style={{ color: upsidePct >= 0 ? '#10b981' : '#f43f5e' }}>
+                      {upsidePct >= 0 ? '+' : ''}{upsidePct.toFixed(1)}%
+                    </em>
+                  )}
+                </strong>
+              </div>
+            ) : fundamentals.returnOnEquity != null ? (
+              <div className="term-kpi-cell">
+                <span>Return on Equity</span>
+                <strong style={{ color: fundamentals.returnOnEquity >= 0 ? '#10b981' : '#f43f5e' }}>
+                  {`${(fundamentals.returnOnEquity * 100).toFixed(1)}%`}
+                </strong>
+              </div>
+            ) : (
+              <div className="term-kpi-cell">
+                <span>Profit Margin</span>
+                <strong>
+                  {fundamentals.profitMargins != null ? `${(fundamentals.profitMargins * 100).toFixed(1)}%` : '—'}
+                </strong>
+              </div>
+            )}
           </div>
         </div>
       )}
